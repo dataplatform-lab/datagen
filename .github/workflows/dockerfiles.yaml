@@ -50,6 +50,10 @@ jobs:
       author_email: ${{ steps.commit_info.outputs.author_email }}
       timeout-minutes: ${{ inputs.build_timeout }}
     steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@c6295a65d1254861815972266d5933fd6e532bdf # v2.11.1
+        with:
+          egress-policy: audit
       - name: Docker meta
         id: meta
         uses: docker/metadata-action@v5
@@ -105,6 +109,10 @@ jobs:
     env:
       TITLE_MESSAGE: ":white_circle: *Build Unknown*"
     steps:
+      - name: Harden Runner
+        uses: step-security/harden-runner@c6295a65d1254861815972266d5933fd6e532bdf # v2.11.1
+        with:
+          egress-policy: audit
       - name: Check if build was successful
         id: check
         run: |
